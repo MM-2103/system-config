@@ -59,36 +59,16 @@
     hypridle
     ydotool
     ansible
-    # Provides hyprland-dialog, which Hyprland shells out to for its error and
-    # update popups. Kept here rather than as an RPM so it does not have to be
-    # rebuilt against every Hyprland upgrade; Hyprland finds it because
-    # ~/.nix-profile/bin is already on its PATH.
-    #
-    # QT_QUICK_BACKEND=software is required, not cosmetic. hyprland-dialog is
-    # a Qt Quick app, and a nix-built GPU application cannot reach Fedora's
-    # graphics drivers on a non-NixOS host -- the nixGL problem. Unwrapped it
-    # dies instantly with SIGABRT inside
-    # QSGRenderLoop::handleContextCreationFailure(), which surfaced as
-    # "Service Crash" notifications. hypridle and cliphist are unaffected
-    # because they never touch the GPU.
-    #
-    # The variable is set ONLY on these binaries. It must never go in
-    # environment.d: quickshell-bar is also Qt Quick and has to keep hardware
-    # rendering.
-    (symlinkJoin {
-      name = "hyprland-qtutils-wrapped";
-      paths = [ hyprland-qtutils ];
-      nativeBuildInputs = [ makeWrapper ];
-      postBuild = ''
-        for b in "$out"/bin/*; do
-          wrapProgram "$b" --set QT_QUICK_BACKEND software
-        done
-      '';
-    })
+    restic
     pamixer
     fastfetch
     wpscan
     metasploit
+    htop
+    mosh
+    neovim
+    scrcpy
+    android-tools
   ];
 
   # ------------------------------------------------------------------
