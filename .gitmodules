@@ -1,0 +1,12 @@
+[submodule "dotfiles/tmux/tpm"]
+	path = dotfiles/tmux/tpm
+	url = https://github.com/tmux-plugins/tpm.git
+[submodule "dotfiles/zsh/plugins/fzf-tab"]
+	path = dotfiles/zsh/plugins/fzf-tab
+	url = https://github.com/Aloxaf/fzf-tab.git
+[submodule "dotfiles/zsh/plugins/zsh-autosuggestions"]
+	path = dotfiles/zsh/plugins/zsh-autosuggestions
+	url = https://github.com/zsh-users/zsh-autosuggestions.git
+[submodule "dotfiles/zsh/plugins/zsh-syntax-highlighting"]
+	path = dotfiles/zsh/plugins/zsh-syntax-highlighting
+	url = https://github.com/zsh-users/zsh-syntax-highlighting.git
