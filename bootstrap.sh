@@ -123,6 +123,7 @@ setup_repo() {
     fi
 
     cd "$REPO_DIR"
+    git submodule update --init
 }
 
 # Install home-manager
