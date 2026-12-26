@@ -49,3 +49,5 @@ alias dcirm='docker rmi $(docker images -q)'
 
 alias todo='vim ~/todo.txt'
 alias todo_check="grep -v '[*+-=]' ~/todo.txt"
+
+alias phone='scrcpy -K --video-codec=h265 -b 25M --turn-screen-off --stay-awake --max-size=1600'
