@@ -4,6 +4,9 @@ set -gx PATH "$HOME/.local/bin" "$HOME/go/bin" "$HOME/.config/composer/vendor/bi
 # Zoxide
 zoxide init fish | source
 
+# No greeting
+set -g fish_greeting
+
 # Vi mode
 fish_vi_key_bindings
 

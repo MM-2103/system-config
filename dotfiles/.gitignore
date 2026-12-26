@@ -5,3 +5,8 @@ nushell/history.*
 opencode/.opencode
 fish/conf.d/env.fish
 tmux/plugins
+fish/fish_variables
+dwm/dwm
+dwm/*.o
+*.orig
+*.bak
