@@ -8,8 +8,10 @@ Type=oneshot
 EnvironmentFile=%h/.config/restic/env
 Nice=19
 IOSchedulingClass=idle
+# Same search path and BatchMode as in restic-backup.service
+ExecSearchPath=%h/.nix-profile/bin:/usr/local/bin:/usr/bin
 # Wait for the network, same as in restic-backup.service
-ExecStartPre=timeout 300 sh -c 'until restic cat config --no-lock >/dev/null; do sleep 5; done'
-ExecStart=restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune --retry-lock 2h
+ExecStartPre=timeout 300 sh -c 'until restic -o "sftp.args=-o BatchMode=yes" cat config --no-lock >/dev/null; do sleep 5; done'
+ExecStart=restic -o "sftp.args=-o BatchMode=yes" forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune --retry-lock 2h
 # Download and verify a random 5% of the data. systemd needs "%%" to write a single "%".
-ExecStart=restic check --read-data-subset 5%% --retry-lock 2h
+ExecStart=restic -o "sftp.args=-o BatchMode=yes" check --read-data-subset 5%% --retry-lock 2h

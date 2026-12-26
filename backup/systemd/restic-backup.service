@@ -7,9 +7,12 @@ Type=oneshot
 EnvironmentFile=%h/.config/restic/env
 Nice=19
 IOSchedulingClass=idle
-# After waking from sleep the network needs a few seconds, so wait up to 5 minutes for the repository
-ExecStartPre=timeout 300 sh -c 'until restic cat config --no-lock >/dev/null; do sleep 5; done'
+# systemd only looks for commands in /usr/local/bin and /usr/bin, and Nix installs restic in ~/.nix-profile/bin
+ExecSearchPath=%h/.nix-profile/bin:/usr/local/bin:/usr/bin
+# After waking from sleep the network needs a few seconds, so wait up to 5 minutes for the repository.
+# BatchMode makes ssh fail when the key isn't in the agent, instead of waiting on a passphrase dialog nobody sees.
+ExecStartPre=timeout 300 sh -c 'until restic -o "sftp.args=-o BatchMode=yes" cat config --no-lock >/dev/null; do sleep 5; done'
 # Save the installed package lists so they end up in the backup. The "-" means a failure here is ignored.
 ExecStartPre=-sh -c 'pacman -Qqe > %h/.config/pkglist.txt'
 ExecStartPre=-sh -c 'flatpak list --app --columns=origin,application > %h/.config/flatpaks.txt'
-ExecStart=restic backup --files-from=%h/.config/restic/paths --exclude-file=%h/.config/restic/excludes --exclude-caches
+ExecStart=restic -o "sftp.args=-o BatchMode=yes" backup --files-from=%h/.config/restic/paths --exclude-file=%h/.config/restic/excludes --exclude-caches
