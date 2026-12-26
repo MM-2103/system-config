@@ -59,7 +59,14 @@
     hypridle
     ydotool
     ansible
-    restic
+    # The nixpkgs restic puts its own ssh first in PATH. That ssh can't parse
+    # Fedora's crypto-policies config and exits, so point it at /usr/bin/ssh.
+    (restic.override {
+      openssh = runCommand "system-ssh" { } ''
+        mkdir -p $out/bin
+        ln -s /usr/bin/ssh $out/bin/ssh
+      '';
+    })
     pamixer
     fastfetch
     wpscan
@@ -69,6 +76,7 @@
     neovim
     scrcpy
     android-tools
+    kaggle
   ];
 
   # ------------------------------------------------------------------
