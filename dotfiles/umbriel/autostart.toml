@@ -20,6 +20,7 @@ autostart = [
   "kwalletd6", # Backs the KDE portal that QT_QPA_PLATFORMTHEME=kde selects.
   "udiskie",
   "protonvpn-app",
+  "easyeffects",
 ]
 
 # Left out on purpose:
